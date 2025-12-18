@@ -1,0 +1,1080 @@
+/* General Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Header & Navigation Bar */
+/* Header & Navigation Bar */
+.header {
+    background-color: transparent; 
+    border-bottom: none; 
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%; 
+    z-index: 100; 
+    
+    padding: 10px 0;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: yellow;
+}
+
+
+.logo img {
+  width: 40px;         
+  height: auto;        
+  margin-right: 8px;   
+}
+
+
+.top-nav .logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #FFD600;
+    font-size: 24px;
+}
+.top-nav .logo img {
+    height: 32px;
+    margin-right: 10px;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 20px;
+    width: 100%; 
+}
+
+.nav-end {
+    display: flex;
+    align-items: center;
+    margin-left: auto; 
+}
+
+.main-links {
+    margin-right: 20px; 
+}
+
+.main-links a, .user-actions a {
+    margin-left: 25px; 
+    font-size: 14px;
+    color: #fff; 
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main-links a:hover, .user-actions a:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.user-actions .separator {
+    color: #fff; 
+    font-size: 14px;
+}
+.user-actions a {
+    margin-left: 8px; 
+    font-size: 14px;
+    color: white;
+    margin-right: 5px; 
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+.user-actions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Avatar style */
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #FFD600;
+}
+
+/* Dropdown menu */
+.user-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 160px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.user-dropdown a:hover {
+    background: #f4f4f4;
+}
+
+
+.welcome {
+    color: white;
+}
+
+/* Hero Section with Search */
+.hero-section {
+  background: url('https://cdn.magicdecor.in/com/2024/06/07161631/World-Tour-Wallpaper-Mural-for-Wall.jpg') center/cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    z-index: 1;
+}
+
+.search-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.search-container h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.search-subtitle {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 30px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+.search-bar-enhanced {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 50px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.search-bar-enhanced:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.search-bar-enhanced:focus-within {
+    box-shadow: 0 10px 40px rgba(0, 100, 200, 0.2);
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    padding: 0 20px;
+}
+
+.search-icon {
+    font-size: 18px;
+    color: #999;
+    margin-right: 12px;
+    pointer-events: none;
+}
+
+.search-bar-enhanced .search-input {
+    flex: 1;
+    border: none;
+    padding: 12px 0;
+    font-size: 16px;
+    outline: none;
+    background: transparent;
+    color: #333;
+}
+
+.search-bar-enhanced .search-input::placeholder {
+    color: #bbb;
+    font-weight: 400;
+}
+
+.search-btn-enhanced {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    margin-right: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 45px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.search-btn-enhanced:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+}
+
+.search-btn-enhanced:active {
+    transform: translateY(0);
+}
+
+.search-form {
+    width: 100%;
+}
+
+.search-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 600;
+}
+
+.search-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Main Content Wrapper */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Category Icons */
+.category-icons {
+    background-color: #fff;
+    padding: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.icon-list {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 14px;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.icon-item:hover {
+    color: #007bff;
+}
+
+.icon-item i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #007bff;
+}
+
+/* New User Exclusive Banner */
+.new-user-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #ffebee, #fef0f7); /* Light pink gradient */
+    border: 1px solid #ffcdd2;
+    padding: 15px 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+}
+
+.new-tag {
+    background-color: #ff0055;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 15px;
+}
+
+.discount {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff0055;
+    margin-right: 15px;
+}
+
+.info {
+    color: #ff0055;
+}
+
+.claim-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+/* Featured Carousel */
+.featured-carousel {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: hidden; /* Hide scrollbar */
+    gap: 10px;
+}
+
+.carousel-item {
+    flex: 0 0 auto;
+    width: calc(33.33% - 7px); /* Show three items roughly */
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.carousel-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.item-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.promo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #ffcc00;
+    color: #333;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-nav.prev {
+    left: -20px;
+}
+
+.carousel-nav.next {
+    right: -20px;
+}
+
+/* Popular Attractions Cards */
+.popular-attractions h2 {
+    font-size: 24px;
+    margin: 40px 0 20px; /* Added margin above the title */
+    text-align: center; /* Centering the title as shown in the image */
+    color: #333;
+}
+
+.attraction-cards {
+    display: grid;
+    /* Create 4 columns per row */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Space between cards */
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Slightly stronger shadow */
+    position: relative;
+    display: flex; /* Use flex to organize image and content */
+    flex-direction: column;
+}
+
+.card-img {
+    width: 100%;
+    /* Keep aspect ratio closer to the image, maybe a bit shorter */
+    height: 180px; 
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 10px 15px 15px; /* Padding for the text content */
+}
+
+.card h3 {
+    font-size: 16px; /* Slightly smaller font for tighter layout */
+    margin: 5px 0 5px;
+    font-weight: 600;
+}
+
+.price-tag {
+    font-size: 14px;
+    color: #ff6600;
+    font-weight: 700;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}
+
+.top-tag {
+    position: absolute;
+    top: 10px; /* Move tag slightly inside the image area */
+    left: 10px;
+    background-color: #ff6600;
+    color: #fff;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px; /* Square corners */
+}
+
+.rating {
+    font-size: 13px; /* Smaller font for rating/reviews */
+    color: #888;
+    display: flex;
+    align-items: center;
+}
+
+.rating .score {
+    font-weight: bold;
+    /* Use the same blue as the screenshot */
+    color: #007bff; 
+    margin-right: 5px;
+    /* Added background for score bubble */
+    background-color: #f0f8ff; 
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #d0e0ff;
+}
+
+
+
+
+/* --- Nearby Destinations Section --- */
+
+.nearby-destinations {
+    padding: 30px 0;
+}
+
+.nearby-destinations h2 {
+    font-size: 24px;
+    margin: 40px 0 20px;
+    text-align: center;
+    color: #333;
+}
+
+.destination-grid {
+    display: grid;
+    /* Uses the same 4-column layout */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+}
+
+.dest-card {
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.dest-card:hover {
+    transform: scale(1.02);
+}
+
+.dest-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    /* Gradient for better text readability */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+    color: #fff;
+    padding: 15px;
+}
+
+.dest-info h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.dest-info p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Specific background images (placeholders - replace with actual paths) */
+.huizhou { background-image: url('placeholder-huizhou.jpg'); }
+.macau { background-image: url('placeholder-macau.jpg'); }
+.huidong { background-image: url('placeholder-huidong.jpg'); }
+.guangzhou { background-image: url('placeholder-guangzhou.jpg'); }
+.qingyuan { background-image: url('placeholder-qingyuan.jpg'); }
+.shaoguan { background-image: url('placeholder-shaoguan.jpg'); }
+.chaozhou { background-image: url('placeholder-chaozhou.jpg'); }
+.xinxing { background-image: url('placeholder-xinxing.jpg'); }
+
+
+
+
+
+
+
+
+
+/* --- Search Hero Section --- */
+.search-hero {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.search-container-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px 20px;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.search-bar-inner {
+    display: flex;
+    border: 2px solid #007bff;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 50px;
+}
+
+.search-input-group {
+    padding: 5px 15px;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.search-input-group label {
+    font-size: 10px;
+    color: #888;
+}
+
+.search-input-group input {
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    width: 100%;
+}
+
+.destination {
+    flex: 0 0 180px;
+}
+
+.keywords {
+    flex-grow: 1;
+}
+
+.search-input-group i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+}
+
+.search-btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0 25px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* --- Category Tabs --- */
+.category-tabs {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.tabs-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex; 
+    justify-content: center; 
+    gap: 40px; 
+}
+
+.tab {
+    padding: 15px 0;
+    font-size: 15px;
+    color: #555;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab.active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #007bff;
+    border-radius: 2px 2px 0 0;
+}
+
+/* --- Main Content Layout --- */
+.content-layout {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+    flex: 0 0 250px; /* Fixed width for sidebar */
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.new-user-banner-small {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #ffebee, #fef0f7);
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.discount-tag {
+    background-color: #ff0055;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.claim-btn-small {
+    background-color: #007bff;
+    color: #fff;
+    padding: 5px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.filter-group {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filter-group h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.checkbox-list label, .radio-list label {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.checkbox-list input[type="checkbox"], .radio-list input[type="radio"] {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.more-link {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    color: #007bff;
+    margin-top: 10px;
+}
+
+.date-picker-box {
+    position: relative;
+    margin-top: 10px;
+}
+
+.date-picker-box select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    appearance: none; /* Hide default dropdown arrow */
+    background: #fff;
+    font-size: 14px;
+}
+
+.date-picker-box i {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 10px;
+    color: #888;
+}
+
+/* --- Results Content Styles --- */
+.results-content {
+    flex-grow: 1;
+    min-height: 500px;
+}
+
+.activity-count {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Sorting Tabs */
+.sort-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.sort-tab {
+    padding-bottom: 10px;
+    font-size: 14px;
+    color: #888;
+    position: relative;
+}
+
+.sort-tab.active {
+    color: #333;
+    font-weight: bold;
+}
+
+.sort-tab i {
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+/* Result Cards */
+.result-card {
+    display: flex;
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.result-img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.result-img.wide-image {
+    width: 180px; /* For the concert card */
+    height: 120px;
+}
+
+.result-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-info h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.result-info .type-tag {
+    background-color: #f0f0f0;
+    color: #888;
+    font-size: 11px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 5px;
+    font-weight: normal;
+}
+
+.rating {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.rating .score {
+    font-weight: bold;
+    color: #007bff;
+    margin-right: 5px;
+}
+
+.rating .tag {
+    color: #bbb;
+    margin-left: 10px;
+}
+
+.location-details {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.booking-notes {
+    font-size: 12px;
+    color: #ff9900;
+}
+
+/* --- UPDATED Pricing Styles --- */
+
+/* --- UPDATED Pricing Styles for Single Line --- */
+
+/* --- UPDATED Pricing Styles for Specific Structure --- */
+
+.result-price-box {
+    flex-shrink: 0;
+    width: 120px;
+    text-align: right;
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end; 
+}
+
+.price-container-horizontal {
+    display: flex; 
+    align-items: baseline; 
+    line-height: 1; 
+}
+
+/* Style for the first (prefix) PHP currency */
+.currency-prefix {
+    font-size: 12px;
+    color: #888;
+    margin-right: 2px;
+}
+
+.old-price {
+    font-size: 12px;
+    color: #888;
+    text-decoration: line-through; 
+    /* Add space after the old price before the new currency */
+    margin-right: 10px; 
+}
+
+/* Styling for the new price and its currency symbol */
+.currency, .price {
+    font-size: 24px; /* Large size for the active price display */
+    color: #ff6600;
+    font-weight: bold;
+    line-height: 1;
+    display: inline-block;
+}
+
+.currency {
+    margin-right: 2px; 
+}
+
+
+
+/* Hide the old vertical container styles (kept for completeness) */
+.price-container {
+    display: none;
+}
+
+.price-label{
+    color: #008000;
+    font-weight: bold;
+}
+
+
+
+.footer{
+    width: 100%;
+    background: url(../image/phto.png) no-repeat center center;
+    background-color: #13131a;
+    background-size: cover;
+    background-position: center;
+    padding: 2.25rem 0; /* reduced vertical padding for a tighter look */
+    box-sizing: border-box;
+    color: #fff;
+    position: relative;
+}
+
+.footer .box-container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem; /* slightly tighter gap */
+    align-items: start;
+}
+
+
+.footer .box-container .box h3{
+    font-size: 1.15rem; /* smaller, more professional heading */
+    color: #ffffff;
+    margin-bottom: 0.7rem;
+}
+
+.footer .box-container .box a{
+    color: rgba(255,255,255,0.85);
+    display: block;
+    font-size: 0.95rem;
+    padding-bottom: 0.5rem;
+}
+
+
+.footer .box-container .box a i{
+    color: #ffd600;
+    padding-right: .5rem;
+    transition: .2s linear;
+}
+
+
+.footer .box-container .box a:hover i{
+    padding-right: .2rem;
+}
+
+.footer .credit{
+    text-align: center;
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.9);
+}
+
+.footer .credit span{
+    color: #ffd600;
+}

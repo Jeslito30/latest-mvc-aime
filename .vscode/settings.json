@@ -1,0 +1,20 @@
+{
+    "livePreview.defaultPreviewPath": "/home.html",
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Enable"
+            },
+            "ssh": "Enable",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 3306,
+            "driver": "MariaDB",
+            "name": "traveler",
+            "database": "Traveler_db",
+            "username": "wb_user",
+            "password": "1234"
+        }
+    ]
+}

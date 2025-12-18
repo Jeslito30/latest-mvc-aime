@@ -1,0 +1,834 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 1200px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Header Images */
+.header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    
+}
+
+.main-image {
+    flex: 2;
+    height: 520px;
+    width: 100px;
+}
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.side-images {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.side-images img {
+    width: 100%;
+    height: calc(50% - 5px); /* Adjusted for gap */
+    object-fit: cover;
+    border-top-right-radius: 8px; /* Only top right for first image */
+}
+
+.image-overlay {
+    position: relative;
+    height: calc(50% - 5px); /* Adjusted for gap */
+}
+
+.image-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-bottom-right-radius: 8px; /* Only bottom right for second image */
+    border-top-right-radius: 0;
+}
+
+.view-all-photos {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px 20px;
+}
+
+.main-content {
+    flex: 3;
+}
+
+.sidebar {
+    flex: 1;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Tour Info Header */
+.tour-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.tour-info-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    line-height: 1.3;
+    flex: 1;
+    padding-right: 20px;
+}
+
+.price-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.price-summary .price {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f76707;
+}
+
+.price-summary span {
+    font-size: 14px;
+    color: #666;
+}
+
+.select-package-btn {
+    background-color: #f76707;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    margin-left: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.select-package-btn:hover {
+    background-color: #e05e00;
+}
+
+/* Promotions */
+.promotions {
+    margin-bottom: 20px;
+}
+
+.promotion-item {
+    background-color: #fffbe6;
+    border: 1px solid #ffe58f;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.promotion-item .tag {
+    background-color: #ffd666;
+    color: #333;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.promotion-item .text {
+    font-size: 14px;
+    color: #555;
+    flex-grow: 1;
+}
+
+.claim-btn {
+    background-color: #f76707;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.claim-btn:hover {
+    background-color: #e05e00;
+}
+
+/* Tour Details */
+.tour-details {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.tour-details .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tour-details .detail-item i {
+    color: #f76707;
+}
+
+/* Cancellation Policy */
+.cancellation-policy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #28a745;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.cancellation-policy i {
+    color: #28a745;
+}
+
+/* Rating Section */
+.rating-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.rating-box {
+    background-color: #f76707;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.rating-box .label {
+    font-size: 12px;
+    display: block;
+    margin-top: -3px;
+}
+
+.rating-section .rating {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.rating-section .label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+.rating-section .reviews {
+    font-size: 14px;
+    color: #666;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.rating-section .bookings {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Highlights */
+.highlights-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.highlights-section ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.highlights-section ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #555;
+}
+
+.highlights-section ul li::before {
+    content: '\2022'; /* Bullet point */
+    color: #f76707;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* Package and Price */
+.package-and-price h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.date-selection {
+    margin-bottom: 25px;
+}
+
+.date-selection label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.date-selection .select-date-text {
+    font-size: 14px;
+    color: #888;
+    margin-left: 5px;
+}
+
+.date-tabs {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.date-tab {
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.date-tab.active {
+    background-color: #f76707;
+    color: #fff;
+    border-color: #f76707;
+}
+
+.date-tab:not(.active):hover {
+    background-color: #d0d0d0;
+}
+
+.date-tab.more-dates {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.local-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #888;
+}
+
+.package-selection {
+    margin-bottom: 25px;
+}
+
+.package-selection h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.package-selection .package-note {
+    font-size: 13px;
+    color: #888;
+    font-weight: 400;
+}
+
+.package-option {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.package-option.selected {
+    border-color: #f76707;
+    background-color: #fff8f5;
+}
+
+.package-option:hover {
+    border-color: #f76707;
+}
+
+.package-option input[type="radio"] {
+    margin-right: 15px;
+    accent-color: #f76707;
+}
+
+.package-option label {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    color: #333;
+    cursor: pointer;
+}
+
+.package-option .price-from {
+    font-size: 13px;
+    color: #888;
+}
+
+.package-option .package-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f76707;
+}
+
+.quantity-selector h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.quantity-selector .input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.quantity-selector label {
+    font-size: 15px;
+    color: #333;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quantity-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.quantity-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.quantity-controls input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    background-color: transparent;
+}
+
+/* Sidebar - Itinerary */
+.itinerary {
+    color: #333;
+}
+
+.itinerary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.itinerary-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.expand-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #f76707;
+    cursor: pointer;
+}
+
+.can-book {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.can-book i {
+    color: #f76707;
+}
+
+.itinerary h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.itinerary ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.itinerary ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.itinerary ul li i {
+    color: #28a745; /* Checkmark color */
+    font-size: 16px;
+    margin-top: 2px; /* Align checkmark with text */
+}
+
+.itinerary ul li.sub-item {
+    padding-left: 24px;
+    font-size: 13px;
+    color: #777;
+    line-height: 1.4;
+}
+
+.itinerary ul li.sub-item i {
+    display: none; /* Hide checkmark for sub-items */
+}
+
+.tour-guide {
+    color: #f76707;
+    text-decoration: none;
+}
+
+.tour-guide:hover {
+    text-decoration: underline;
+}
+
+.footer{
+    width: 100%;
+    background: url(../image/phto.png) no-repeat center center;
+    background-color: #13131a;
+    background-size: cover;
+    background-position: center;
+    padding: 2.25rem 0; /* reduced vertical padding for a tighter look */
+    box-sizing: border-box;
+    color: #fff;
+    position: relative;
+}
+
+.footer .box-container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem; /* slightly tighter gap */
+    align-items: start;
+}
+
+
+.footer .box-container .box h3{
+    font-size: 1.15rem; /* smaller, more professional heading */
+    color: #ffffff;
+    margin-bottom: 0.7rem;
+}
+
+.footer .box-container .box a{
+    color: rgba(255,255,255,0.85);
+    display: block;
+    font-size: 0.95rem;
+    padding-bottom: 0.5rem;
+}
+
+
+.footer .box-container .box a i{
+    color: #ffd600;
+    padding-right: .5rem;
+    transition: .2s linear;
+}
+
+
+.footer .box-container .box a:hover i{
+    padding-right: .2rem;
+}
+
+.footer .credit{
+    text-align: center;
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.9);
+}
+
+.footer .credit span{
+    color: #ffd600;
+}
+
+.total-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.total-price .from-text {
+    font-size: 14px;
+    color: #666;
+}
+
+.total-price .price-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f76707;
+}
+
+.total-price .per-person-text {
+    font-size: 14px;
+    color: #666;
+}
+
+.book-now-btn {
+    background-color: #f76707;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background-color: #e05e00;
+}
+
+
+/* --- Modal/Lightbox Styles --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow-y: auto; /* Enable vertical scroll for long content */
+    background-color: rgba(0,0,0,0.9); /* Dark overlay */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; /* 5% from the top and centered */
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%; /* Adjust width for better fit */
+    max-width: 1200px; /* Maximum width of the modal */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: relative; 
+}
+
+.modal-content h2 {
+    color: #333;
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1; /* Fix vertical alignment */
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Gallery Grid for the photos inside the modal */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding-top: 10px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 200px; /* Fixed height for consistent grid look */
+    border-radius: 6px;
+    object-fit: cover; /* Ensures images fill the space without distortion */
+    display: block;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.02);
+}
+
+/* Ensure this section is present in your CSS for the main content visibility */
+.container {
+    position: relative;
+}
+
+
+
+/* --- NEW: Full-Screen Carousel Modal Styles --- */
+
+/* Ensures the container for the new modal is correctly positioned (inherits from .modal) */
+.carousel-modal {
+    background-color: rgba(0, 0, 0, 0.95); /* Even darker background */
+    margin: 0; /* Override the default .modal margin */
+}
+
+/* The content wrapper for the carousel needs to be centered and take up full space */
+.carousel-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    position: relative;
+    padding: 0 60px; /* Space for buttons */
+    box-sizing: border-box;
+}
+
+#mainCarouselImage {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 4px;
+    object-fit: contain; /* Ensures the whole image is visible */
+}
+
+/* Redefining the close button for the dark carousel background */
+.carousel-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff; /* White close button on dark background */
+    font-size: 36px;
+    z-index: 1010; 
+    cursor: pointer;
+    font-weight: normal;
+    transition: color 0.2s;
+}
+
+.carousel-close-btn:hover {
+    color: #ccc;
+}
+
+/* Navigation buttons using text (PREV/NEXT) */
+.prev-btn, .next-btn {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s ease;
+    user-select: none;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.prev-btn:hover, .next-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn {
+    left: 20px;
+}
+
+.next-btn {
+    right: 20px;
+}
