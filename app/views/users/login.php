@@ -1,4 +1,11 @@
-<?php require_once '../app/views/inc/header.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
 <body class="login-body">
   <div class="containers">
     <div class="avatar large">
@@ -7,22 +14,12 @@
 
     <h2 class="signin-title">Log In</h2>
     
-    <?php
-    if (!empty($data['email_err']) || !empty($data['password_err'])) {
-        echo '<div style="color: red; padding: 10px; border: 1px solid red; margin-bottom: 15px;">';
-        if(!empty($data['email_err'])){
-            echo '<p>' . htmlspecialchars($data['email_err']) . '</p>';
-        }
-        if(!empty($data['password_err'])){
-            echo '<p>' . htmlspecialchars($data['password_err']) . '</p>';
-        }
-        echo '</div>';
-    }
-    ?>
-
-    <form id="loginForm" action="/users/login" method="POST" autocomplete="off">
-      <input style="width: 450px;" type="email" name="email" placeholder="Email" class="login-input" required value="<?php echo $data['email']; ?>">
-      <input style="width: 450px;" type="password" name="password" placeholder="Password" class="login-input" required>
+    <form id="loginForm" method="POST" action="/users/login" autocomplete="off">
+      <span class="invalid-feedback"><?php echo $data['email_err']; ?></span>
+      <input style="width: 450px;" type="email" name="email" placeholder="Email" class="login-input <?php echo (!empty($data['email_err'])) ? 'is-invalid' : ''; ?>" value="<?php echo $data['email']; ?>" required>
+      
+      <span class="invalid-feedback"><?php echo $data['password_err']; ?></span>
+      <input style="width: 450px;" type="password" name="password" placeholder="Password" class="login-input <?php echo (!empty($data['password_err'])) ? 'is-invalid' : ''; ?>" value="<?php echo $data['password']; ?>" required>
 
       <div class="forgot-password">
         <a href="#">Forget Your Password?</a>
@@ -55,4 +52,4 @@
     </div>
   </div>
 </body>
-<?php require_once '../app/views/inc/footer.php'; ?>
+</html>

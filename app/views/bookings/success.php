@@ -1,6 +1,11 @@
-<?php require_once '../app/views/inc/header.php'; ?>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking Confirmation</title>
 <link rel="stylesheet" href="/css/tour.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
   * {
     margin: 0;
@@ -99,61 +104,6 @@
     color: #667eea;
     font-family: 'Courier New', monospace;
   }
-  .details-section {
-    margin-bottom: 35px;
-  }
-  .section-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
-  }
-  .section-title i {
-    color: #667eea;
-    font-size: 20px;
-  }
-  .detail-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid #f5f5f5;
-  }
-  .detail-row:last-child {
-    border-bottom: none;
-  }
-  .detail-label {
-    color: #666;
-    font-size: 14px;
-  }
-  .detail-value {
-    font-weight: 600;
-    color: #333;
-    text-align: right;
-  }
-  .price-summary {
-    background: #f9f9f9;
-    padding: 20px;
-    border-radius: 6px;
-    margin-top: 20px;
-  }
-  .price-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    font-size: 15px;
-  }
-  .price-row.total {
-    border-top: 2px solid #ddd;
-    padding-top: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #667eea;
-  }
   .actions {
     display: flex;
     gap: 12px;
@@ -182,50 +132,17 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
   }
-  .btn-secondary {
-    background: #f0f0f0;
-    color: #333;
-  }
-  .btn-secondary:hover {
-    background: #e0e0e0;
-  }
-  .status-badge {
-    display: inline-block;
-    background: #ffeaa7;
-    color: #d63031;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-  footer {
-    background: rgba(0,0,0,0.1);
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    border-radius: 12px;
-  }
-  @media (max-width: 600px) {
-    .success-title {
-      font-size: 24px;
-    }
-    .content {
-      padding: 20px;
-    }
-    .detail-row {
-      flex-direction: column;
-      gap: 6px;
-    }
-    .detail-value {
-      text-align: left;
-    }
-    .actions {
-      flex-direction: column;
-    }
-  }
 </style>
+</head>
+<body>
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <i class="fas fa-airplane"></i>
+            <span>Traveler</span>
+        </div>
+    </div>
+</header>
 
 <div class="container">
   <div class="success-card">
@@ -240,93 +157,16 @@
     <div class="content">
       <div class="reference-box">
         <div class="reference-label">Booking Reference</div>
-        <div class="reference-code"><?php echo htmlspecialchars($data['booking']->booking_reference); ?></div>
+        <div class="reference-code"><?= htmlspecialchars($data['booking_ref']) ?></div>
       </div>
 
-      <!-- Traveler Information -->
-      <div class="details-section">
-        <h3 class="section-title">
-          <i class="fas fa-user"></i> Traveler Information
-        </h3>
-        <div class="detail-row">
-          <span class="detail-label">Name</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->customer_name ?? ($data['booking']->firstname.' '.$data['booking']->lastname)); ?></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Email</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->customer_email ?? $data['booking']->email); ?></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Phone</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->customer_phone ?? 'N/A'); ?></span>
-        </div>
-      </div>
-
-      <!-- Tour Information -->
-      <div class="details-section">
-        <h3 class="section-title">
-          <i class="fas fa-map-pin"></i> Tour Details
-        </h3>
-        <div class="detail-row">
-          <span class="detail-label">Tour</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->tour_key ?? 'N/A'); ?></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Package</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->package_name ?? 'Standard'); ?></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Travel Date</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->travel_date ?? 'N/A'); ?></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Number of Travelers</span>
-          <span class="detail-value"><?php echo htmlspecialchars($data['tour_booking']->quantity ?? '1'); ?></span>
-        </div>
-      </div>
-
-      <!-- Booking Status -->
-      <div class="details-section">
-        <h3 class="section-title">
-          <i class="fas fa-info-circle"></i> Booking Status
-        </h3>
-        <div class="detail-row">
-          <span class="detail-label">Status</span>
-          <span class="detail-value"><span class="status-badge">Pending Confirmation</span></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Payment Status</span>
-          <span class="detail-value"><span class="status-badge">Pending Payment</span></span>
-        </div>
-      </div>
-
-      <!-- Price Summary -->
-      <div class="price-summary">
-        <div class="price-row">
-          <span>Price per person</span>
-          <span>$<?php echo number_format($data['tour_booking']->price_per ?? 0, 2); ?></span>
-        </div>
-        <div class="price-row">
-          <span>Number of travelers</span>
-          <span><?php echo htmlspecialchars($data['tour_booking']->quantity ?? '1'); ?></span>
-        </div>
-        <div class="price-row total">
-          <span>Total Amount</span>
-          <span>$<?php echo number_format($data['booking']->total_amount, 2); ?></span>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
       <div class="actions">
         <a href="/tours" class="btn btn-primary">
           <i class="fas fa-arrow-left"></i> Back to Tours
-        </a>
-        <a href="javascript:window.print()" class="btn btn-secondary">
-          <i class="fas fa-print"></i> Print Confirmation
         </a>
       </div>
     </div>
   </div>
 </div>
-
-<?php require_once '../app/views/inc/footer.php'; ?>
+</body>
+</html>

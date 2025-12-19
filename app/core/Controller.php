@@ -1,4 +1,5 @@
 <?php
+// app/core/Controller.php
 
 class Controller {
     public function model($model) {
@@ -14,3 +15,4 @@ class Controller {
         }
     }
 }
+?>
